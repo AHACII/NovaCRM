@@ -1,0 +1,34 @@
+import api from './api'
+
+const getAll = async () => {
+  const response = await api.get('/users')
+  return response.data
+}
+
+const getById = async (id) => {
+  const response = await api.get(`/users/${id}`)
+  return response.data
+}
+
+const create = async (user) => {
+  const response = await api.post('/users', user)
+  return response.data
+}
+
+const update = async (id, user) => {
+  const response = await api.put(`/users/${id}`, user)
+  return response.data
+}
+
+const remove = async (id) => {
+  const response = await api.delete(`/users/${id}`)
+  return response.data
+}
+
+export default {
+  getAll,
+  getById,
+  create,
+  update,
+  remove,
+}
